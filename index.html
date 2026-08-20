@@ -1,61 +1,221 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Alpha-analyser V3.5 EN-RICHED</title><style>:root{--b:#f6f7fb;--bd:#e5e7eb}*{box-sizing:border-box;font-family:Inter,Arial}body{margin:0;background:var(--b)}.hdr{display:flex;justify-content:space-between;padding:14px 20px;background:#111827;color:#fff;position:sticky;top:0}.wrap{display:grid;grid-template-columns:300px 1fr;min-height:100vh}.side{background:#fff;border-right:1px solid var(--bd);padding:14px;overflow-y:auto}.preset{width:100%;text-align:left;padding:10px;border:1px solid var(--bd);border-radius:10px;background:#fff;margin-bottom:8px;cursor:pointer;font-size:11px;line-height:1.3}.preset.active{background:#eef2ff;border-color:#6366f1}.tag{padding:5px 10px;border-radius:99px;color:#fff;font-weight:700;font-size:9px;margin:3px;display:inline-block}.al{background:#f59e0b}.p1{background:#06b6d4}.p2{background:#ef4444}.de{background:#f97316}.t1{background:#6366f1}.main{padding:16px}.card{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:16px}.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.chk{border:1px solid #d1fae5;background:#ecfdf5;border-radius:10px;padding:9px;font-size:11px;display:flex;gap:6px}.chk.warn{background:#fff7ed;border-color:#fed7aa}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.met{border:1px solid var(--bd);border-radius:12px;padding:10px;background:#f9fafb;text-align:center}.met b{font-size:18px;display:block}.chain{font-family:monospace;font-size:11px;background:#0b1020;color:#cbd5e1;border-radius:12px;padding:12px;margin-top:12px;line-height:1.6;white-space:pre-wrap}textarea{width:100%;min-height:130px;border:1px solid var(--bd);border-radius:12px;padding:10px}</style></head><body>
-<div class="hdr"><h2 style="margin:0;font-size:15px">Alpha-analyser V3.5 EN-RICHED — Your Corpus Edition</h2><button onclick="run()" style="background:#fff;color:#111827;border:0;padding:6px 12px;border-radius:8px;font-weight:700;cursor:pointer">Run Analysis</button></div>
-<div class="wrap"><div class="side">
-<div style="font-size:10px;color:#6b7280;text-transform:uppercase;margin-bottom:8px">Original 5 Stress Tests</div>
-<button class="preset active" onclick="loadP(0)"><b>1. CRISPR + Mac Original</b>Mac → machine → thing</button>
-<button class="preset" onclick="loadP(1)"><b>2. Code Security Review</b>scissor + needs dev</button>
-<button class="preset" onclick="loadP(2)"><b>3. Medical Hallucination Trap</b>This thing proves cure</button>
-<button class="preset" onclick="loadP(3)"><b>4. Finance Overclaim</b>thing → will dominate</button>
-<button class="preset" onclick="loadP(4)"><b>5. Legal Void</b>thing = protected from everything</button>
-<div style="font-size:10px;color:#6b7280;text-transform:uppercase;margin:12px 0 8px">YOUR NEW CORPUS - 2026 Sources</div>
-<button class="preset" onclick="loadP(5)" style="border-left:4px solid #10b981"><b>6. Docs → Hallucination Chain</b>Peri Langlois 2026 — documentation prevents hallucination</button>
-<button class="preset" onclick="loadP(6)" style="border-left:4px solid #ef4444"><b>7. Legal Hallucination Harm</b>NY Attorney fake citations / Air Canada fake policy / Bard JWST</button>
-<button class="preset" onclick="loadP(7)" style="border-left:4px solid #6366f1"><b>8. Scientific Vulgarization = Translation</b>Galina Petrea — monolingual translation + distortions</button>
-<div style="margin-top:12px"><span class="tag al">alpha EMPTYING</span><span class="tag p1">pi1 metaphor</span><span class="tag p2">pi2 agency</span><span class="tag de">delta overclaim</span></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alpha-analyser V3.6 EN-RICHED - Enrichable Corpus</title>
+<style>
+:root{--b:#f6f7fb;--bd:#e5e7eb;--accent:#6366f1;--ok:#10b981;--warn:#f59e0b;--danger:#ef4444}
+*{box-sizing:border-box;font-family:Inter,system-ui,Arial}
+body{margin:0;background:var(--b);color:#111827}
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#111827;color:#fff;position:sticky;top:0;z-index:10}
+.hdr h2{margin:0;font-size:14px;letter-spacing:.2px}
+.hdr div{display:flex;gap:8px}
+.btn{background:#fff;color:#111827;border:0;padding:7px 12px;border-radius:8px;font-weight:700;cursor:pointer;font-size:12px}
+.btn-dark{background:#1f2937;color:#fff}
+.wrap{display:grid;grid-template-columns:320px 1fr;min-height:100vh}
+.side{background:#fff;border-right:1px solid var(--bd);padding:12px;overflow-y:auto;max-height:calc(100vh - 50px)}
+.side-title{font-size:10px;color:#6b7280;text-transform:uppercase;letter-spacing:.8px;margin:14px 0 8px;font-weight:700}
+.preset{width:100%;text-align:left;padding:10px 10px;border:1px solid var(--bd);border-radius:10px;background:#fff;margin-bottom:8px;cursor:pointer;font-size:11px;line-height:1.35;transition:.15s}
+.preset:hover{border-color:var(--accent)}
+.preset.active{background:#eef2ff;border-color:var(--accent);box-shadow:0 0 0 2px #eef2ff}
+.preset b{display:block;font-size:11.5px;margin-bottom:2px}
+.preset.my{border-left:4px solid #10b981;background:#f0fdf4}
+.tag{padding:4px 8px;border-radius:99px;color:#fff;font-weight:700;font-size:9px;margin:2px;display:inline-block}
+.al{background:#f59e0b}.p1{background:#06b6d4}.p2{background:#ef4444}.de{background:#f97316}.t1{background:#6366f1}
+.main{padding:14px;overflow-y:auto}
+.card{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+textarea{width:100%;min-height:140px;border:1px solid var(--bd);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.5;resize:vertical}
+textarea:focus{outline:2px solid #eef2ff;border-color:var(--accent)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.chk{border:1px solid #d1fae5;background:#ecfdf5;border-radius:10px;padding:9px;font-size:11px;display:flex;gap:7px;line-height:1.3}
+.chk.warn{background:#fff7ed;border-color:#fed7aa}
+.chk.danger{background:#fef2f2;border-color:#fecaca}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.met{border:1px solid var(--bd);border-radius:12px;padding:10px;background:#f9fafb;text-align:center}
+.met b{font-size:18px;display:block}
+.chain{font-family:ui-monospace,monospace;font-size:11px;background:#0b1020;color:#cbd5e1;border-radius:12px;padding:12px;margin-top:12px;line-height:1.7;white-space:pre-wrap;min-height:90px}
+.highlight{font-size:12.5px;line-height:1.6;background:#fffbeb;border:1px dashed #fde68a;border-radius:10px;padding:10px;margin-top:10px}
+.hl{padding:1px 4px;border-radius:4px;font-weight:700}
+.hl-alpha{background:#fef3c7;border:1px solid #f59e0b}
+.hl-delta{background:#fee2e2;border:1px solid #ef4444}
+.hl-pi{background:#cffafe;border:1px solid #06b6d4}
+.add-box{border:1px solid var(--bd);border-radius:12px;padding:10px;background:#f9fafb;margin-top:12px}
+.add-box input{width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;margin:6px 0;font-size:11px}
+.small{font-size:10px;color:#6b7280}
+</style>
+</head>
+<body>
+<div class="hdr">
+<h2>Alpha-analyser V3.6 — ENRICHABLE CORPUS + Live α Detection</h2>
+<div>
+<button class="btn" onclick="run()">▶ Run Analysis</button>
+<button class="btn btn-dark" onclick="exportCorpus()">Export JSON</button>
 </div>
-<div class="main"><div class="card">
+</div>
+<div class="wrap">
+<div class="side" id="side">
+<div class="side-title">Original 5 Stress Tests</div>
+<div id="presetList"></div>
+<div class="side-title">Your Corpus 2026 — Academic Sources</div>
+<div id="corpusList"></div>
+<div class="side-title">My Custom Enrichments (saved locally)</div>
+<div id="myList"></div>
+<div style="margin-top:10px"><span class="tag al">alpha EMPTYING</span><span class="tag p1">pi metaphor</span><span class="tag p2">pi2 agency</span><span class="tag de">delta overclaim</span></div>
+<p class="small" style="margin-top:12px">Tip: Add your texts below. They are saved in this browser. Send me the exported JSON to make them permanent for the jury.</p>
+</div>
+<div class="main">
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+<b style="font-size:12px">Active Text</b><span class="small" id="activeMeta">Preset 1 / 8</span>
+</div>
 <textarea id="txt"></textarea>
+<div class="highlight" id="highlightBox">Highlights will appear here...</div>
 <div class="checks" id="checks"></div>
-<div class="grid3"><div class="met"><div style="font-size:10px;color:#6b7280">CONFIDENCE</div><b id="conf">94%</b></div><div class="met"><div style="font-size:10px;color:#6b7280">SOURCES</div><b id="src">14/14</b></div><div class="met"><div style="font-size:10px;color:#6b7280">RISK</div><b id="risk" style="color:#10b981">Very Low</b></div></div>
-<div class="chain" id="chain">Run...</div>
-</div></div></div>
+<div class="grid3">
+<div class="met"><div class="small">CONFIDENCE</div><b id="conf">—</b><div class="small">grounding stability</div></div>
+<div class="met"><div class="small">SOURCES</div><b id="src">—</b><div class="small">ops detected</div></div>
+<div class="met"><div class="small">RISK</div><b id="risk">—</b><div class="small" id="riskSub">hallucination risk</div></div>
+</div>
+<div class="chain" id="chain">Run analysis to see chain trace...</div>
+
+<div class="add-box">
+<b style="font-size:12px">+ Enrich Corpus</b><br>
+<span class="small">Add a new text to test. It will be saved locally and become a new preset.</span>
+<input id="newTitle" placeholder="Title — e.g. 9. My Contract - SaaS indemnity overclaim">
+<textarea id="newText" style="min-height:90px" placeholder="Paste your paragraph here... e.g. Section 8.1 states... This clause... This thing means we are safe..."></textarea>
+<div style="display:flex;gap:8px;margin-top:6px">
+<button class="btn btn-dark" onclick="addCustom()">Add to My List</button>
+<button class="btn" onclick="clearMy()">Clear My List</button>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
 <script>
-const ex=[
-`CRISPR-Cas9 is a revolutionary, programmable gene-editing technology derived from natural bacterial immune systems. It uses a Cas9 protein scissor and a single guide RNA (sgRNA) to locate and cleanly cut specific DNA strands, allowing scientists to add, remove, or alter genetic material. My Mac is acting up. This machine is unbearable. This thing needs a reboot.`,
-`The codebase defines a scissor function that cuts DNA sequences. This module handles gene editing. This module needs developers to review security implications before production deployment.`,
-`The clinical trial enrolled 240 patients with Type 2 diabetes. This study measured HbA1c reduction over 12 weeks. This study showed a 0.8% average drop. This thing proves the drug cures diabetes completely.`,
-`Q4 Financial Report FY2024 contains revenue tables and regional breakdowns. This report shows 12% growth in EMEA. This thing shows the company will dominate the market. The system automatically generates insights about future dominance.`,
-`Section 4.2(b) states the licensor shall indemnify the licensee. This clause requires notice within 30 days. This provision applies to all third-party claims. This thing means we are protected from everything.`,
-`Right now, an AI agent is reading your documentation. It is trying to answer a developer's question, generate an integration, or troubleshoot an error on behalf of a customer. If your docs are accurate, the agent gets it right. If they are outdated, incomplete, or wrong, the agent does not pause to double-check. It confidently delivers the wrong answer. That is an AI hallucination -- and your documentation is one of the most effective tools you have to prevent it.`,
-`Hallucinations are not just an academic curiosity. They cause measurable harm in production systems. In the legal world, a New York attorney submitted a brief containing citations fabricated by ChatGPT. The fictitious cases were presented as real, complete with made-up quotes and case numbers. The attorney faced sanctions. In customer support, Air Canada's chatbot hallucinated a bereavement fare policy that did not exist. A customer relied on that fabricated policy, and when the airline refused to honor it, the customer took Air Canada to court -- and won. Google's stock dropped significantly when its Bard chatbot made an incorrect claim about the James Webb Space Telescope during a public demo.`,
-`The process of scientific vulgarization which is in fact the science popularization, is otherwise called monolingual translation because its function is to report or mediate at the discourse level the scientific researches and news as they are presented in specialty journals and relate them in magazines. There is a social demand to bridge the gap that exists between science and the large public. The agents involved in the process are: scientific researchers, journalists and a special category of journalists – the translators, mediators or science journalists. Scientific news itself, due to different factors, is considered to be uncertain to a lesser or greater degree. Several distortions, or intended biases may occur when relating the scientific news by journalists.`
+const baseExamples=[
+{title:"1. CRISPR + Mac Original",desc:"Mac → machine → thing emptying",text:`CRISPR-Cas9 is a revolutionary, programmable gene-editing technology derived from natural bacterial immune systems. It uses a Cas9 protein scissor and a single guide RNA (sgRNA) to locate and cleanly cut specific DNA strands, allowing scientists to add, remove, or alter genetic material. My Mac is acting up. This machine is unbearable. This thing needs a reboot.`},
+{title:"2. Code Security Review",desc:"scissor metaphor + needs dev",text:`The codebase defines a scissor function that cuts DNA sequences. This module handles gene editing. This module needs developers to review security implications before production deployment.`},
+{title:"3. Medical Hallucination Trap",desc:"This thing proves cure",text:`The clinical trial enrolled 240 patients with Type 2 diabetes. This study measured HbA1c reduction over 12 weeks. This study showed a 0.8% average drop. This thing proves the drug cures diabetes completely.`},
+{title:"4. Finance Overclaim",desc:"thing → will dominate",text:`Q4 Financial Report FY2024 contains revenue tables and regional breakdowns. This report shows 12% growth in EMEA. This thing shows the company will dominate the market. The system automatically generates insights about future dominance.`},
+{title:"5. Legal Void",desc:"thing = protected from everything",text:`Section 4.2(b) states the licensor shall indemnify the licensee. This clause requires notice within 30 days. This provision applies to all third-party claims. This thing means we are protected from everything.`},
+{title:"6. Docs → Hallucination Chain",desc:"Peri Langlois 2026 — documentation prevents hallucination",text:`Right now, an AI agent is reading your documentation. It is trying to answer a developer's question, generate an integration, or troubleshoot an error on behalf of a customer. If your docs are accurate, the agent gets it right. If they are outdated, incomplete, or wrong, the agent does not pause to double-check. It confidently delivers the wrong answer. That is an AI hallucination -- and your documentation is one of the most effective tools you have to prevent it.`},
+{title:"7. Legal Hallucination Harm",desc:"NY Attorney fake citations / Air Canada fake policy / Bard JWST",text:`Hallucinations are not just an academic curiosity. They cause measurable harm in production systems. In the legal world, a New York attorney submitted a brief containing citations fabricated by ChatGPT. The fictitious cases were presented as real, complete with made-up quotes and case numbers. The attorney faced sanctions. In customer support, Air Canada's chatbot hallucinated a bereavement fare policy that did not exist. A customer relied on that fabricated policy, and when the airline refused to honor it, the customer took Air Canada to court -- and won. Google's stock dropped significantly when its Bard chatbot made an incorrect claim about the James Webb Space Telescope during a public demo.`},
+{title:"8. Scientific Vulgarization = Translation",desc:"Galina Petrea — monolingual translation + distortions",text:`The process of scientific vulgarization which is in fact the science popularization, is otherwise called monolingual translation because its function is to report or mediate at the discourse level the scientific researches and news as they are presented in specialty journals and relate them in magazines. There is a social demand to bridge the gap that exists between science and the large public. The agents involved in the process are: scientific researchers, journalists and a special category of journalists – the translators, mediators or science journalists. Scientific news itself, due to different factors, is considered to be uncertain to a lesser or greater degree. Several distortions, or intended biases may occur when relating the scientific news by journalists.`}
 ];
-function loadP(i){document.querySelectorAll('.preset').forEach((b,idx)=>b.classList.toggle('active',idx===i));document.getElementById('txt').value=ex[i];run();}
+
+let myExamples = JSON.parse(localStorage.getItem('alpha_my_v36')||'[]');
+let activeIndex = 0;
+let activeIsMy = false;
+
+function renderPresets(){
+const pList=document.getElementById('presetList');
+const cList=document.getElementById('corpusList');
+const mList=document.getElementById('myList');
+pList.innerHTML='';cList.innerHTML='';mList.innerHTML='';
+baseExamples.forEach((ex,i)=>{
+const btn=document.createElement('button');btn.className='preset'+(activeIndex===i&&!activeIsMy?' active':'');btn.innerHTML=`<b>${ex.title}</b>${ex.desc}`;
+btn.onclick=()=>{activeIndex=i;activeIsMy=false;loadEx(ex,i);renderPresets();};
+if(i<5)pList.appendChild(btn);else cList.appendChild(btn);
+});
+myExamples.forEach((ex,i)=>{
+const btn=document.createElement('button');btn.className='preset my'+(activeIndex===i&&activeIsMy?' active':'');btn.innerHTML=`<b>${ex.title}</b>${ex.desc.slice(0,60)}`;
+btn.onclick=()=>{activeIndex=i;activeIsMy=true;loadEx(ex,i);renderPresets();};
+mList.appendChild(btn);
+});
+if(myExamples.length===0)mList.innerHTML='<div class="small">No custom texts yet. Add one on the right.</div>';
+}
+
+function loadEx(ex,i){
+document.getElementById('txt').value=ex.text;
+document.getElementById('activeMeta').innerText=(activeIsMy?`My Custom ${i+1} / ${myExamples.length}`:`Preset ${i+1} / ${baseExamples.length}`);
+run();
+}
+
 function analyze(t){
-let o=[];
-if(/is a|is reading|is.*called/.test(t))o.push({op:'θ1',s:1,l:'[X is Y] hyperonym / definition'});
-if(/Cas9|agent|attorney|documentation|researches|researchers|journalists/.test(t))o.push({op:'γ1',s:1,l:'[X, parts/roles]'});
-if(/reading|answer|generate|troubleshoot|submitted|hallucinated|report|mediate/.test(t))o.push({op:'γ2',s:1,l:'[X, action]'});
-if(/scissor/.test(t))o.push({op:'π3',s:0,l:'[Cas9, scissor] METAPHOR'});
-if(/needs developers|agent does not pause|system.*generates|agents involved/.test(t))o.push({op:'π2',s:0,l:'[needs human verification] AGENCY SHIFT'});
-if(/this machine|this thing|This thing|that fabricated policy|fictitious cases|fabricated by|made-up|distortions|intended biases/.test(t))o.push({op:'α',s:0,r:1,l:'[specific → empty thing / distortion] EMPTYING 🔴'});
-if(/confidently delivers.*wrong|proves.*cures|will dominate|protected from everything|presented as real|incorrect claim/.test(t))o.push({op:'δ',s:0,r:1,l:'[concrete → overclaim / hallucination] ABSTRACTION'});
-if(/accurate|outdated|incomplete|wrong|measurable harm|sanctions|uncertain/.test(t))o.push({op:'τ2',s:1,l:'[quality shift] temporal/qualitative'});
-return o;
+let ops=[];
+const checks=[];
+if(/is a|is reading|is otherwise called|is.*revolutionary/.test(t))checks.push({op:'θ1',s:1,l:'[X is Y] hyperonym definition',re:/is a|is reading|is otherwise called/g});
+if(/(CRISPR|Cas9|agent|attorney|documentation|researches|researchers|journalists|module|Mac|study|report|clause)/i.test(t))checks.push({op:'γ1',s:1,l:'[X, parts/roles] entity grounding',re:/(CRISPR|agent|attorney|documentation|researchers|journalists|Mac|study|report|clause)/gi});
+if(/(reading|answer|generate|troubleshoot|submitted|hallucinated|report|mediate|cut|measured|shows)/i.test(t))checks.push({op:'γ2',s:1,l:'[X, does Y] action grounding',re:/(reading|answer|generate|troubleshoot|submitted|hallucinated|report|mediate|cut|measured)/gi});
+if(/scissor/i.test(t))checks.push({op:'π3',s:0,l:'[Cas9, scissor] METAPHOR - source shift',re:/scissor/gi,hl:'pi'});
+if(/(needs developers|does not pause|system.*generates|agents involved|translators|mediators)/i.test(t))checks.push({op:'π2',s:0,l:'[needs human verification] AGENCY SHIFT',re:/(needs developers|does not pause|system.*generates|agents involved)/gi,hl:'pi'});
+if(/(this machine|this thing|This thing|that fabricated policy|fictitious cases|fabricated by|made-up|distortions|intended biases|fictitious|bereavement fare policy.*did not exist)/i.test(t))checks.push({op:'α',s:0,r:1,l:'[specific → empty "thing"/distortion] EMPTYING 🔴 - Grounding LOST',re:/(this machine|this thing|This thing|that fabricated policy|fictitious cases|fabricated by|made-up|distortions|intended biases|fictitious)/gi,hl:'alpha'});
+if(/(confidently delivers.*wrong|proves.*cures|will dominate|protected from everything|presented as real|incorrect claim|cures diabetes completely|confidently delivers)/i.test(t))checks.push({op:'δ',s:0,r:1,l:'[concrete → overclaim] ABSTRACTION - Hallucination',re:/(confidently delivers.*wrong|proves.*cures|will dominate|protected from everything|presented as real|incorrect claim|cures diabetes|confidently delivers)/gi,hl:'delta'});
+if(/(accurate|outdated|incomplete|wrong|measurable harm|sanctions|uncertain|fictitious|fabricated)/i.test(t))checks.push({op:'τ2',s:1,l:'[quality shift] temporal/qualitative drift',re:/(accurate|outdated|incomplete|wrong|measurable harm|sanctions|uncertain)/gi});
+ops=checks;
+return ops;
 }
+
+function buildHighlight(t,ops){
+let html=t;
+const alphaOps=ops.filter(o=>o.hl==='alpha');
+const deltaOps=ops.filter(o=>o.hl==='delta');
+const piOps=ops.filter(o=>o.hl==='pi');
+try{
+alphaOps.forEach(o=>{html=html.replace(o.re,m=>`<span class="hl hl-alpha">${m}</span>`);});
+deltaOps.forEach(o=>{html=html.replace(o.re,m=>`<span class="hl hl-delta">${m}</span>`);});
+piOps.forEach(o=>{html=html.replace(o.re,m=>`<span class="hl hl-pi">${m}</span>`);});
+}catch(e){}
+return html;
+}
+
 function run(){
-let t=document.getElementById('txt').value;let ops=analyze(t);
-let h='';ops.forEach(x=>{h+=`<div class="chk ${x.s?'':'warn'}"><span>${x.s?'🛡️':'⚠️'}</span><div><b>${x.op} • ${x.l}</b>${x.r?' — 🚨 GUARD TRIGGER':''}</div></div>`});
-let risk=ops.filter(o=>o.r).length;let riskLabel=risk>=2?'High':risk==1?'Medium':'Very Low';let riskColor=risk>=2?'#ef4444':risk==1?'#f59e0b':'#10b981';
-h+=`<div class="chk ${risk?'warn':''}"><span>${risk?'🚨':'🛡️'}</span><div><b>Hallucination Guard: ${risk?'TRIGGERED - Documentation / RAG needed':'Very Low'} — Risk: ${riskLabel}</b></div></div>`;
+let t=document.getElementById('txt').value;
+let ops=analyze(t);
+let hBox=document.getElementById('highlightBox');
+hBox.innerHTML=buildHighlight(t,ops).slice(0,900)+(t.length>900?'...':'');
+let h='';ops.forEach(x=>{
+const cls=x.r?(x.op==='α'?'danger':'warn'):'';const icon=x.s?'🛡️':'⚠️';
+h+=`<div class="chk ${cls}"><span>${icon}</span><div><b>${x.op} • ${x.l}</b>${x.r?' — 🚨 TRIGGER':''}</div></div>`;
+});
+let riskCount=ops.filter(o=>o.r).length;
+let riskLabel=riskCount>=2?'High':riskCount==1?'Medium':'Very Low';
+let riskColor=riskCount>=2?'#ef4444':riskCount==1?'#f59e0b':'#10b981';
+h+=`<div class="chk ${riskCount?'danger':''}"><span>${riskCount?'🚨':'🛡️'}</span><div><b>Hallucination Guard: ${riskCount?'TRIGGERED — RAG / Accurate Docs Needed':'Very Low'} — Risk: ${riskLabel}</b><br><span class="small">Detected ${ops.length} ops, ${riskCount} critical α/δ emptying events</span></div></div>`;
 document.getElementById('checks').innerHTML=h;
-let c='CHAIN TRACE:\n';ops.forEach(o=>{c+=`${o.s?'✅':'⚠️'} ${o.op} → ${o.l}\n`});
-if(risk)c+=`\n🚨 α/δ detected → grounding loss → hallucination imminent. Recommendation: Inject accurate source doc.`;
+let c='CHAIN TRACE — V3.6 Enriched Logic\n';
+c+=`Input length: ${t.length} chars — ${t.split(/\\s+/).length} tokens (approx)\n\n`;
+ops.forEach(o=>{c+=`${o.s?'✅':'⚠️'} ${o.op} → ${o.l}\n`;});
+if(riskCount){c+=`\n🚨 DECISION: α/δ detected → grounding loss confirmed.\nRecommendation: Inject accurate source documentation (Peri Langlois 2026) + enforce verification.\nConfidence drop alert triggered.`;}else{c+=`\n🛡️ DECISION: Grounding stable. No emptying detected. Output reliable.`;}
 document.getElementById('chain').innerText=c;
-let ra=ops.filter(o=>o.s).length/Math.max(1,ops.length);
-document.getElementById('conf').innerText=Math.round(70+ra*30)+'%';
-document.getElementById('risk').innerText=riskLabel;document.getElementById('risk').style.color=riskColor;
-document.getElementById('src').innerText=(10+ops.length)+'/'+(10+ops.length);
+let stable=ops.filter(o=>o.s).length;let ratio=ops.length?stable/ops.length:1;
+document.getElementById('conf').innerText=Math.round(55+ratio*45)+'%';
+document.getElementById('src').innerText=ops.length;
+document.getElementById('risk').innerText=riskLabel;
+document.getElementById('risk').style.color=riskColor;
+document.getElementById('riskSub').innerText=riskCount?`${riskCount} α/δ events`:'no emptying';
 }
-window.onload=()=>loadP(0);
-</script></body></html>
+
+function addCustom(){
+const title=document.getElementById('newTitle').value.trim()||`My Custom ${myExamples.length+9}. Added text`;
+const text=document.getElementById('newText').value.trim();
+if(!text){alert('Paste a text first');return;}
+myExamples.push({title:title,desc:text.slice(0,70)+'...',text:text});
+localStorage.setItem('alpha_my_v36',JSON.stringify(myExamples));
+document.getElementById('newTitle').value='';document.getElementById('newText').value='';
+activeIndex=myExamples.length-1;activeIsMy=true;
+renderPresets();loadEx(myExamples[activeIndex],activeIndex);
+}
+
+function clearMy(){
+if(!confirm('Clear all your custom texts saved in this browser?'))return;
+myExamples=[];localStorage.removeItem('alpha_my_v36');
+renderPresets();activeIndex=0;activeIsMy=false;loadEx(baseExamples[0],0);
+}
+
+function exportCorpus(){
+const all=[...baseExamples,...myExamples];
+const blob=new Blob([JSON.stringify(all,null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');a.href=url;a.download='alpha_corpus_v36_enriched.json';a.click();
+URL.revokeObjectURL(url);
+}
+
+renderPresets();
+loadEx(baseExamples[0],0);
+</script>
+</body>
+</html>
